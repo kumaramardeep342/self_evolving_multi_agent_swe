@@ -1,0 +1,14 @@
+=== Programmatic Assertion Checkpoints Summary ===
++-------------------------------+-------+
+| Metric                        | Count |
++-------------------------------+-------+
+| scenarios                     | 40    |
+| decomposition_targets         | 63    |
+| formal_requirements           | 49    |
+| req_condition_fields          | 245   |
+| verification_test_cases       | 56    |
+| test_assertion_entries        | 128   |
+| signal_range_checks           | 259   |
++-------------------------------+-------+
+| total_programmatic_assertions | 632   |
++-------------------------------+-------+

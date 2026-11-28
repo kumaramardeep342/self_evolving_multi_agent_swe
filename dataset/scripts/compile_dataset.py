@@ -1,3 +1,10 @@
+"""Compile individual JSON scenario files into a single consolidated dataset.
+
+Recursively discovers all `.json` scenario files under `dataset/scenarios/`,
+validates and loads their JSON payloads (skipping malformed files), and writes
+the aggregated list to `dataset/dataset.json`.
+"""
+
 import json
 from pathlib import Path
 
