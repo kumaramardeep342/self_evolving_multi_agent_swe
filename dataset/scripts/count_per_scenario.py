@@ -1,3 +1,11 @@
+"""Count ground-truth artifacts per scenario across the compiled dataset.
+
+Loads scenarios from `dataset/dataset.json`, tallies `decomposition_targets`,
+`formal_requirements`, `verification_test_cases`, and their combined sums per
+scenario, prints a formatted ASCII summary table, and exports the results to
+`dataset/result/per_scenario_counts.txt` and `dataset/result/per_scenario_counts.json`.
+"""
+
 import json
 from pathlib import Path
 

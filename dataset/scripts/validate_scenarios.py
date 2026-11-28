@@ -1,3 +1,11 @@
+"""Validate benchmark scenario JSON files against `dataset/schema.json` and traceability invariants.
+
+Recursively scans `dataset/scenarios/` for `.json` files, checks structural
+compliance against `schema.json`, verifies bidirectional traceability between
+`formal_requirements` (`req_id`) and `verification_test_cases` (`parent_req_id`),
+and reports a pass/fail summary.
+"""
+
 import json
 import sys
 from pathlib import Path

@@ -1,3 +1,5 @@
+"""Count raw `test_category` frequencies across all verification test cases in `dataset/dataset.json`."""
+
 import json
 from collections import Counter
 

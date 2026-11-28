@@ -1,3 +1,12 @@
+"""Generate aggregate statistical distributions and summary tables for the benchmark dataset.
+
+Parses `dataset/dataset.json`, tallies ground-truth artifacts (`decomposition_targets`,
+`formal_requirements`, `verification_test_cases`), normalizes canonical labels across
+operational modes, test categories, ASIL levels, interface signal counts, and FTTI latency
+bands, prints ASCII summary tables, and saves outputs to `dataset/result/summary_tables.txt`
+and `dataset/result/summary_counts.json`.
+"""
+
 import json
 from pathlib import Path
 from collections import Counter

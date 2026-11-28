@@ -16,6 +16,7 @@ dataset/
 │   ├── AUTO-CRUISE-001.json
 │   └── AUTO-SOTIF-001.json
 └── scripts/
+│    └── assertion_check.py.py          # Collect total assertion
 │    └── compile_dataset.py             # Combines individual files into dataset.json
 │    └── count_per_scenario.py          # Decomposition, Requirements and Tescase Count for each scenario's
 │    └── dataset_summary.py             # Summary of all the scenario's
@@ -28,6 +29,7 @@ dataset/
 ## run the scripts
 ```plaintext
 cd ~/projects/self_evolving_multi_agent_swe
+python/dataset/scripts/assertion_check.py
 python dataset/scripts/count_per_scenario.py
 python dataset/scripts/dataset_summary.py
 python dataset/scripts/test_category_count_debug.py
