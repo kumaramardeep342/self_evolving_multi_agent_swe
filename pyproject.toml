@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "self-evolving-multi-agent-swe"
+version = "0.1.0"
+description = "Domain-constrained, self-evolving multi-agent framework for automotive V-model (ASPICE SYS.2/SYS.5 & ISO 26262) artifact synthesis and verification."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Amardeep Kumar" }
+]
+keywords = [
+    "automotive",
+    "ISO-26262",
+    "ASPICE",
+    "multi-agent-systems",
+    "langgraph",
+    "formal-verification",
+    "continual-learning"
+]
+
+dependencies = [
+    "langgraph>=0.2.0",
+    "langchain-core>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "pydantic>=2.7.0",
+    "jsonschema>=4.21.0",
+    "networkx>=3.2",
+    "qdrant-client>=1.9.0",
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "pyyaml>=6.0.1",
+    "tqdm>=4.66.0",
+    "rich>=13.7.0",
+]
+
+[project.optional-dependencies]
+eval = [
+    "nltk>=3.8.1",
+    "tree-sitter>=0.21.0",
+    "scipy>=1.12.0",
+]
+serving = [
+    "vllm>=0.6.0",
+    "torch>=2.3.0",
+    "transformers>=4.44.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "experiments", "tests", "dataset/scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
