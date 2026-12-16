@@ -58,7 +58,7 @@
         "req_id": "REQ-SYS2-CCRM-001",
         "parent_sub_intent_id": "SUB-CCRM-02",
         "statement": "When VehSpd_kph is between 30.0 and 80.0 km/h, LeadTargetSpd_kph > 0.0, and TTC <= 1.6 s, FCW_WarnState shall transition to ACOUSTIC_OPTICAL within an FTTI of 50 ms.",
-        "preconditions": "VehSpd_kph >= 30.0 and VehSpd_kph <= 80.0 and LeadTargetSpd_kph < VehSpd_kph",
+        "preconditions": "VehSpd_kph >= 30.0 and VehSpd_kph <= 80.0 and LeadTargetSpd_kph > 0.0 and LeadTargetSpd_kph < VehSpd_kph",
         "trigger": "LeadTargetDist_m / ((VehSpd_kph - LeadTargetSpd_kph) / 3.6) <= 1.6",
         "postconditions": "FCW_WarnState == ACOUSTIC_OPTICAL",
         "timing_ftti_ms": 50,
@@ -67,8 +67,8 @@
       {
         "req_id": "REQ-SYS2-CCRM-002",
         "parent_sub_intent_id": "SUB-CCRM-03",
-        "statement": "When TTC <= 0.8 s and relative speed exceeds 10 km/h, AEB_DecelRequest_mps2 shall assert >= 5.0 m/s^2 within 100 ms until VehSpd_kph <= LeadTargetSpd_kph.",
-        "preconditions": "VehSpd_kph > LeadTargetSpd_kph and DriverBrakePedal_pct < 20.0",
+        "statement": "When VehSpd_kph is between 30.0 and 80.0 km/h, LeadTargetSpd_kph > 0.0, relative speed >= 10.0 km/h, and TTC <= 0.8 s, AEB_DecelRequest_mps2 shall assert >= 5.0 m/s^2 within 100 ms until VehSpd_kph <= LeadTargetSpd_kph.",
+        "preconditions": "VehSpd_kph >= 30.0 and VehSpd_kph <= 80.0 and LeadTargetSpd_kph > 0.0 and (VehSpd_kph - LeadTargetSpd_kph) >= 10.0 and DriverBrakePedal_pct < 20.0",
         "trigger": "LeadTargetDist_m / ((VehSpd_kph - LeadTargetSpd_kph) / 3.6) <= 0.8",
         "postconditions": "AEB_DecelRequest_mps2 >= 5.0",
         "timing_ftti_ms": 100,
@@ -82,7 +82,7 @@
         "test_category": "Nominal_Operational",
         "stimulus_vector": {
           "VehSpd_kph": 70.0,
-          "LeadTargetDist_m": 22.0,
+          "LeadTargetDist_m": 18.0,
           "LeadTargetSpd_kph": 20.0,
           "DriverBrakePedal_pct": 0.0,
           "SteeringTorque_Nm": 0.0

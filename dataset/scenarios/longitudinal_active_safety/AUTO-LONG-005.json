@@ -18,7 +18,7 @@
     "operational_design_domain": {
       "speed_range_kph": [70.0, 100.0],
       "road_type": "Straight dry asphalt, level slope, peak braking coefficient >= 0.9",
-      "environmental_conditions": "Daylight, dry weather"
+      "environmental_conditions": "Daylight (ambient illumination >= 2000 lux), dry weather"
     },
     "interface_signals": {
       "input_signals": [
@@ -46,9 +46,9 @@
         "req_id": "REQ-SYS2-DBS-001",
         "parent_sub_intent_id": "SUB-DBS-01",
         "statement": "When VehSpd_kph is between 70.0 and 100.0 km/h and TTC <= 1.1 s with DriverBrakePedal_pct > 10.0% but ManualBrakeDecel_mps2 <= 3.92 m/s^2 (0.4g), AEB_DecelBoostRequest_mps2 shall assert supplemental braking such that TotalEffectiveDecel_mps2 >= 6.86 m/s^2 (0.7g) within 50 ms.",
-        "preconditions": "VehSpd_kph >= 70.0 and DriverBrakePedal_pct >= 10.0",
+        "preconditions": "VehSpd_kph >= 70.0 and VehSpd_kph <= 100.0 and DriverBrakePedal_pct > 10.0",
         "trigger": "LeadTargetDist_m / (VehSpd_kph / 3.6) <= 1.1 and ManualBrakeDecel_mps2 <= 3.92",
-        "postconditions": "TotalEffectiveDecel_mps2 >= 6.86",
+        "postconditions": "AEB_DecelBoostRequest_mps2 > 0.0 and TotalEffectiveDecel_mps2 >= 6.86",
         "timing_ftti_ms": 50,
         "asil_rating": "ASIL_B"
       }
@@ -64,7 +64,7 @@
           "DriverBrakePedal_pct": 25.0,
           "ManualBrakeDecel_mps2": 3.92
         },
-        "expected_assertions": "TotalEffectiveDecel_mps2 >= 6.86",
+        "expected_assertions": "AEB_DecelBoostRequest_mps2 >= 2.94 and TotalEffectiveDecel_mps2 >= 6.86",
         "tolerances": { "decel_tolerance_mps2": 0.2, "response_time_max_ms": 50 }
       }
     ]
