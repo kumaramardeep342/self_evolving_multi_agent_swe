@@ -1,0 +1,8 @@
+**`AUTO-LONG-003.json`**
+
+| Target & Field | Replace From | Replace With | Justification |
+| --- | --- | --- | --- |
+| `SUB-CCRB-01` (`description`) | `"Continuously monitor closing distance and lead vehicle deceleration rate"` | `"Continuously monitor closing distance and lead vehicle deceleration rate, and issue FCW when headway drops below safety threshold"` | Aligns sub-intent description with its child requirement `REQ-SYS2-CCRB-001`, which asserts `FCW_WarnState == ACOUSTIC_OPTICAL`. |
+| `REQ-SYS2-CCRB-001` (`statement`) | `"When VehSpd_kph is 50.0 km/h, LeadTargetDecel_mps2 <= -2.0 m/s^2, and headway decreases below 10.0 m, FCW_WarnState shall transition to ACOUSTIC_OPTICAL within an FTTI of 50 ms."` | `"When VehSpd_kph is 50.0 km/h (±2.0 km/h), LeadTargetDecel_mps2 <= -2.0 m/s^2, and headway is <= 10.0 m, FCW_WarnState shall transition to ACOUSTIC_OPTICAL within an FTTI of 50 ms."` | Resolves the strict inequality mismatch (`below 10.0 m` vs. `<= 10.0` in `trigger`) and matches the `48.0–52.0 km/h` speed window in `preconditions`. |
+| `REQ-SYS2-CCRB-002` (`preconditions`) | `"LeadTargetDist_m <= 12.0 and DriverBrakePedal_pct < 20.0"` | `"VehSpd_kph >= 40.0 and VehSpd_kph <= 60.0 and LeadTargetDist_m <= 12.0 and DriverBrakePedal_pct < 20.0"` | Enforces the ODD speed range (`40.0–60.0 km/h`) in formal preconditions; without it, the requirement would trigger at standstill (`0 km/h`) or outside ODD. |
+| `TC-SYS5-CCRB-001` (`stimulus_vector.LeadTargetDist_m`) | `40.0` | `9.5` | Critical logic fix: `40.0 m` fails `REQ-SYS2-CCRB-001`'s trigger (`LeadTargetDist_m <= 10.0`). `9.5 m` represents the point during the Euro NCAP Sec 8.2.2.3 40 m headway run where closing distance crosses the FCW trigger threshold.|
