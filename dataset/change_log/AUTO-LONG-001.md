@@ -1,0 +1,9 @@
+**`AUTO-LONG-001.json`**
+
+| Target & Field | Replace From | Replace With | Justification |
+| --- | --- | --- | --- |
+| `REQ-SYS2-AEB-001` (`statement`) | `"When VehSpd_kph is between 20.0 and 60.0 km/h and TTC <= 1.4s, FCW_WarnState shall transition to ACOUSTIC_OPTICAL within an FTTI of 50 ms."` | `"When VehSpd_kph is between 20.0 and 60.0 km/h and TTC <= 1.6s, FCW_WarnState shall transition to ACOUSTIC_OPTICAL within an FTTI of 50 ms."` | UN R152 Para 5.2.1.1 mandates FCW at least $0.8\text{ s}$ before emergency braking ($1.6\text{ s} - 0.8\text{ s} = 0.8\text{ s}$). |
+| `REQ-SYS2-AEB-001` (`trigger`) | `"LeadTargetDist_m / (VehSpd_kph / 3.6) <= 1.4"` | `"LeadTargetDist_m / (VehSpd_kph / 3.6) <= 1.6"` | Aligns trigger predicate with the $\ge 0.8\text{ s}$ FCW-to-AEB lead time in UN R152 Para 5.2.1.1. |
+| `REQ-SYS2-AEB-002` (`preconditions`) | `"VehSpd_kph >= 20.0 and DriverBrakePedal_pct < 20.0"` | `"VehSpd_kph >= 20.0 and VehSpd_kph <= 60.0 and LeadTargetSpd_kph == 0.0 and DriverBrakePedal_pct < 20.0"` | Enforces the upper ODD speed limit (`60.0 km/h`) and stationary target condition stated in `statement` and `operational_design_domain`. |
+| `TC-SYS5-AEB-001` (`stimulus_vector.LeadTargetDist_m`) | `15.0` | `18.0` | At $50\text{ km/h}$ ($13.89\text{ m/s}$), $18.0\text{ m}$ yields $TTC = 1.296\text{ s}$, isolating the FCW-only zone ($0.8\text{ s} < TTC \le 1.6\text{ s}$) cleanly. |
+| `TC-SYS5-AEB-004` (`test_category`) | `"Negative_Fault_Injection"` | `"Nominal_Operational"` | Driver steering override (`SteeringTorque_Nm = 4.0`) is a nominal functional requirement (UN R152 Para 5.3.2), not a fault injection.|

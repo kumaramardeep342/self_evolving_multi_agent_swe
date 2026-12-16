@@ -1,0 +1,7 @@
+**`AUTO-LONG-004.json`**
+
+| Target & Field | Replace From | Replace With | Justification |
+| --- | --- | --- | --- |
+| `operational_design_domain.environmental_conditions` | `"Clear, dry pavement, ambient illumination > 1000 lux"` | `"Clear, dry pavement, ambient illumination >= 2000 lux"` | FMVSS 127 daylight testing mandates ambient illumination of at least `2000 lux` (1000 lux is UN R152 C2C, not FMVSS 127). |
+| `REQ-SYS2-HDECEL-001` (`statement`) | `"When VehSpd_kph is >= 80.0 km/h and LeadTargetDist_m <= 12.0 m while LeadTargetDecel_mps2 <= -4.9 m/s^2, AEB_DecelRequest_mps2 shall assert >= 7.5 m/s^2 within an FTTI of 80 ms."` | `"When VehSpd_kph is between 78.4 and 85.0 km/h (80.0 km/h nominal per FMVSS 127 ±1.6 km/h tolerance within ODD), LeadTargetDist_m <= 12.0 m, and DriverBrakePedal_pct == 0.0 while LeadTargetDecel_mps2 <= -4.9 m/s^2, AEB_DecelRequest_mps2 shall assert >= 7.5 m/s^2 within an FTTI of 80 ms."` | Resolves the `>= 80.0` vs. `>= 79.0` mismatch between `statement` and `preconditions`, incorporates the FMVSS 127 Sec III.H.6 `±1.6 km/h` speed tolerance, and binds the "without driver intervention" clause. |
+| `REQ-SYS2-HDECEL-001` (`preconditions`) | `"VehSpd_kph >= 79.0 and LeadTargetDist_m <= 12.0"` | `"VehSpd_kph >= 78.4 and VehSpd_kph <= 85.0 and LeadTargetDist_m <= 12.0 and DriverBrakePedal_pct == 0.0"` | Enforces the upper ODD speed limit (`85.0 km/h`), aligns the lower bound with FMVSS 127 `80 ± 1.6 km/h`, and binds the declared `DriverBrakePedal_pct` signal to the formal predicate.|
